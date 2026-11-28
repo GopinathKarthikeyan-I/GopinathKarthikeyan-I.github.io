@@ -1,7 +1,9 @@
 ---
-title: "Find and log off disconnected RDP sessions across Windows servers with PowerShell"
-description: "A safe, report-first PowerShell approach to finding disconnected Remote Desktop sessions on many Windows servers and logging off the stale ones – and how to run it from Jenkins."
-tags: [PowerShell, Windows Server, RDP, Jenkins, SRE]
+title: "Log Off Disconnected RDP Sessions on Windows Servers with PowerShell"
+description: "Find disconnected Remote Desktop sessions across many Windows servers with quser and PowerShell, report first, then log off stale ones safely – and run it from Jenkins."
+tags: [PowerShell, Windows Server, RDP, Remote Desktop, Automation, Jenkins, SRE, SysAdmin]
+keywords: [log off disconnected rdp sessions, quser, logoff command, powershell rdp sessions, windows server slow, remote desktop session management, disconnected sessions powershell script]
+last_modified_at: 2026-11-29
 read_time: 7
 ---
 
@@ -131,6 +133,22 @@ A scheduled nightly run in report mode, plus an on-demand log-off run, covers mo
 - **Long user names** can shrink the spacing between columns. If parsing looks off, print the raw `quser` line for that server.
 - **Access denied / RPC errors:** remote `quser` needs RPC access to the server and the right permissions. The function skips servers it can't read and tells you with `-Verbose`.
 - **Unsaved work:** a disconnected user may still have files open. That's why report mode and a sensible idle threshold come first.
+
+## FAQ
+
+**How do I log off a disconnected RDP session from the command line?**
+Run `quser /server:SRV01` to see the session ID, then `logoff <ID> /server:SRV01`. The function above does the same across many servers.
+
+**Does a disconnected RDP session use server resources?**
+Yes. The user's apps keep running, so memory, CPU, open files and the Remote Desktop licence stay in use until the session is logged off.
+
+**Can Windows log off disconnected sessions automatically?**
+Yes – the Group Policy setting *Set time limit for disconnected sessions* (under Remote Desktop Session Host → Session Time Limits) ends them after a set time. The script is useful when you need a report first or the policy isn't in place.
+
+## Watch and practise
+
+- 30-second video version: [WinOps Academy on YouTube](https://www.youtube.com/@winopsacademy)
+- Test yourself with free Windows Server and PowerShell practice questions at [WinOps Academy](https://winopsacademy.com/academy/)
 
 ## Wrap-up
 
