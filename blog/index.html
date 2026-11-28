@@ -3,25 +3,48 @@ layout: default
 title: Blog
 description: Practical write-ups by Gopinath Karthikeyan on PowerShell, Jenkins, Ansible, GitHub Actions and Windows Server automation for SRE teams.
 ---
-<header class="page-head">
-  <div class="wrap narrow">
-    <p class="kicker">Blog</p>
+<header class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">Blog</p>
     <h1>Windows SRE notes</h1>
     <p class="lead">Practical write-ups on PowerShell, Jenkins, Ansible and running Windows Server estates without logging in to servers.</p>
   </div>
 </header>
-<main class="wrap narrow" style="padding-top:24px;padding-bottom:48px">
+
+<main class="wrap section" style="padding-bottom:56px">
+  {% assign all_tags = "" | split: "" %}
+  {% for p in site.posts %}{% for t in p.tags %}{% unless all_tags contains t %}{% assign all_tags = all_tags | push: t %}{% endunless %}{% endfor %}{% endfor %}
+  {% assign all_tags = all_tags | sort %}
+
+  <div class="toolbar">
+    <label for="post-search" class="meta" style="position:absolute;left:-999px">Search posts</label>
+    <input id="post-search" class="search" type="search" placeholder="Search posts…" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter by tag">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      {% for t in all_tags %}<button type="button" class="chip" data-filter="{{ t | downcase }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+  </div>
+
   {% if site.posts.size > 0 %}
-  <ul class="postlist">
+  <div class="grid" id="post-grid">
     {% for post in site.posts %}
-    <li>
-      <div class="meta">{{ post.date | date: "%d %b %Y" }}{% if post.tags.size > 0 %} · {{ post.tags | join: ", " }}{% endif %}</div>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <a class="card{% if forloop.first %} featured{% endif %}" href="{{ post.url | relative_url }}"
+       data-tags="{{ post.tags | join: '|' | downcase }}"
+       data-text="{{ post.title | escape }} {{ post.description | escape }} {{ post.tags | join: ' ' }}">
+      <div class="chips" style="align-items:center">{% if forloop.first %}<span class="badge">LATEST</span>{% endif %}<span class="meta">{{ post.date | date: "%d %b %Y" }}{% if post.read_time %} · {{ post.read_time }} min read{% endif %}</span></div>
+      <h3>{{ post.title }}</h3>
       <p>{{ post.description | default: post.excerpt | strip_html | truncate: 200 }}</p>
-    </li>
+      {% if post.tags.size > 0 %}<div class="chips" style="margin-top:4px">{% for t in post.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+    </a>
     {% endfor %}
-  </ul>
+  </div>
+  <p id="no-match" class="empty" hidden>No posts match that search yet. Try another word or tag.</p>
   {% else %}
-  <p class="empty">The first post is on its way. Follow on <a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre">LinkedIn</a> or subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+  <p class="empty">The first post is on its way.</p>
   {% endif %}
+
+  <div class="card dashed" style="margin-top:28px">
+    <h3>Suggest a topic</h3>
+    <p>Stuck on a Windows Server or automation problem? <a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre">Send me a message on LinkedIn</a> and it may become the next post. Follow new posts via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+  </div>
 </main>
