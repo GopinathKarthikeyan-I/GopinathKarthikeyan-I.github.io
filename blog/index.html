@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+description: Practical write-ups by Gopinath Karthikeyan on PowerShell, Jenkins, Ansible, GitHub Actions and Windows Server automation for SRE teams.
+---
+<header class="page-head">
+  <div class="wrap narrow">
+    <p class="kicker">Blog</p>
+    <h1>Windows SRE notes</h1>
+    <p class="lead">Practical write-ups on PowerShell, Jenkins, Ansible and running Windows Server estates without logging in to servers.</p>
+  </div>
+</header>
+<main class="wrap narrow" style="padding-top:24px;padding-bottom:48px">
+  {% if site.posts.size > 0 %}
+  <ul class="postlist">
+    {% for post in site.posts %}
+    <li>
+      <div class="meta">{{ post.date | date: "%d %b %Y" }}{% if post.tags.size > 0 %} · {{ post.tags | join: ", " }}{% endif %}</div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 200 }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">The first post is on its way. Follow on <a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre">LinkedIn</a> or subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+  {% endif %}
+</main>
