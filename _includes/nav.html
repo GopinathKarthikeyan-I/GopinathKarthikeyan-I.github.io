@@ -1,12 +1,19 @@
-<nav class="topnav" aria-label="Main">
-  <div class="wrap navrow">
-    <a class="brand" href="{{ '/' | relative_url }}">Gopinath Karthikeyan</a>
-    <div class="links">
+<a class="skip" href="#content">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Gopinath Karthikeyan – home">
+      <span class="mark" aria-hidden="true">GK</span>
+      <span class="name">Gopinath Karthikeyan</span>
+    </a>
+    <div class="navlinks">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
-      <a href="{{ '/Gopinath_Karthikeyan_Resume.pdf' | relative_url }}">Resume</a>
+      <a href="{{ '/uses/' | relative_url }}"{% if page.url == '/uses/' %} aria-current="page"{% endif %}>Uses</a>
       <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch theme">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Light</span>
+      </button>
     </div>
   </div>
 </nav>
