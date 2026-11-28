@@ -1,0 +1,49 @@
+title: Gopinath Karthikeyan
+tagline: Windows Site Reliability Engineer
+description: >-
+  Gopinath Karthikeyan is a Windows Site Reliability Engineer at TCS, Bengaluru, with 12 years in
+  enterprise Windows Server infrastructure. Tech blog on PowerShell, Jenkins, Ansible, GitHub Actions
+  and Windows Server automation.
+url: https://gopinathkarthikeyan-i.github.io
+baseurl: ""
+lang: en_US
+timezone: Asia/Kolkata
+
+author:
+  name: Gopinath Karthikeyan
+  url: https://www.linkedin.com/in/gopinath-karthikeyan-sre
+
+social:
+  name: Gopinath Karthikeyan
+  links:
+    - https://www.linkedin.com/in/gopinath-karthikeyan-sre
+    - https://github.com/GopinathKarthikeyan-I
+
+logo: /banner.png
+
+permalink: /blog/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: Gopinath Karthikeyan
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md

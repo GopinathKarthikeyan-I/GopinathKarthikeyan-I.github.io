@@ -1,0 +1,22 @@
+---
+layout: default
+title: Projects
+description: Automation projects by Gopinath Karthikeyan, Windows Site Reliability Engineer – server monitoring, session clean-up and migration tooling.
+permalink: /projects/
+---
+<header class="page-head">
+  <div class="wrap">
+    <p class="kicker">Projects</p>
+    <h1>What I've built</h1>
+    <p class="lead">Automation that lets a Windows SRE team handle routine work without logging in to servers. Details are kept generic; no client or internal information is shared.</p>
+  </div>
+</header>
+<main class="wrap" style="padding-top:36px;padding-bottom:48px">
+  <div class="cards">
+    <div class="card"><h3>Server Monitor</h3><p>A live, read-only web app showing health of Windows servers (CPU, memory, disk, services, uptime), deployed and refreshed through Jenkins.</p></div>
+    <div class="card"><h3>RDP session clean-up</h3><p>Pipeline that lists user sessions across servers and logs off disconnected ones past an idle threshold, with a report-only mode.</p></div>
+    <div class="card"><h3>OpenSSH upgrade rollout</h3><p>Jenkins job that replaces built-in Windows OpenSSH with portable OpenSSH-Win64, copying a reference configuration to every server.</p></div>
+    <div class="card"><h3>Self-service ops portal</h3><p>A GitHub Pages front end for ops pipelines, moving jobs from Jenkins to GitHub Actions.</p></div>
+    <div class="card"><h3>Cloud pre-migration toolkit</h3><p>Ansible playbooks that export roles and features, IIS sites, installed software, scheduled tasks and services before VMware → cloud moves.</p></div>
+  </div>
+</main>
