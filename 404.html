@@ -1,0 +1,21 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+<main class="wrap narrow nf">
+  <div class="term" style="max-width:640px">
+    <div class="term-bar" aria-hidden="true"><span class="d" style="background:#E8B64C"></span><span class="d" style="background:#5B8FD1"></span><span class="d" style="background:#3A5675"></span><span class="t">PowerShell 7</span></div>
+<pre><span class="p">PS&gt;</span> Get-Page -Path $url
+
+<span style="color:#FFB38A">Get-Page: Cannot find path because it does not exist.</span>
+<span class="k">CategoryInfo</span>          : ObjectNotFound (404)</pre>
+  </div>
+  <h1 class="h-display" style="font-size:40px;margin:32px 0 10px">Page not found</h1>
+  <p style="color:var(--muted);font-size:18px">The page may have moved, or the link has a typo.</p>
+  <div class="btns" style="margin-top:20px">
+    <a class="btn primary" href="{{ '/' | relative_url }}">Go home</a>
+    <a class="btn" href="{{ '/blog/' | relative_url }}">Browse the blog</a>
+  </div>
+</main>

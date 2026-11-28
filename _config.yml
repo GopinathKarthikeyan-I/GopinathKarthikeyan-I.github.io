@@ -19,7 +19,7 @@ social:
     - https://www.linkedin.com/in/gopinath-karthikeyan-sre
     - https://github.com/GopinathKarthikeyan-I
 
-logo: /banner.png
+logo: /assets/img/apple-touch-icon.png
 
 permalink: /blog/:title/
 
@@ -44,6 +44,7 @@ defaults:
       path: ""
     values:
       layout: default
+      image: /assets/img/og-image.png
 
 exclude:
   - README.md

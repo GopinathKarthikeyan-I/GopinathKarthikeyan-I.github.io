@@ -1,22 +1,68 @@
 ---
 layout: default
 title: Projects
-description: Automation projects by Gopinath Karthikeyan, Windows Site Reliability Engineer – server monitoring, session clean-up and migration tooling.
+description: Automation projects by Gopinath Karthikeyan, Windows Site Reliability Engineer – server monitoring, session clean-up, OpenSSH rollout and cloud-migration tooling.
 permalink: /projects/
 ---
-<header class="page-head">
+<header class="pagehead">
   <div class="wrap">
-    <p class="kicker">Projects</p>
+    <p class="eyebrow">Projects</p>
     <h1>What I've built</h1>
-    <p class="lead">Automation that lets a Windows SRE team handle routine work without logging in to servers. Details are kept generic; no client or internal information is shared.</p>
+    <p class="lead">Automation that lets a Windows SRE team handle routine work without logging in to servers. Kept generic: no client or internal details.</p>
   </div>
 </header>
-<main class="wrap" style="padding-top:36px;padding-bottom:48px">
-  <div class="cards">
-    <div class="card"><h3>Server Monitor</h3><p>A live, read-only web app showing health of Windows servers (CPU, memory, disk, services, uptime), deployed and refreshed through Jenkins.</p></div>
-    <div class="card"><h3>RDP session clean-up</h3><p>Pipeline that lists user sessions across servers and logs off disconnected ones past an idle threshold, with a report-only mode.</p></div>
-    <div class="card"><h3>OpenSSH upgrade rollout</h3><p>Jenkins job that replaces built-in Windows OpenSSH with portable OpenSSH-Win64, copying a reference configuration to every server.</p></div>
-    <div class="card"><h3>Self-service ops portal</h3><p>A GitHub Pages front end for ops pipelines, moving jobs from Jenkins to GitHub Actions.</p></div>
-    <div class="card"><h3>Cloud pre-migration toolkit</h3><p>Ansible playbooks that export roles and features, IIS sites, installed software, scheduled tasks and services before VMware → cloud moves.</p></div>
+
+<main class="wrap section" style="padding-bottom:56px">
+  <div class="grid">
+    <div class="card proj">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      <h3>Server Monitor</h3>
+      <dl>
+        <dt>Problem</dt><dd>Checking server health meant logging in to each machine.</dd>
+        <dt>What I built</dt><dd>A live, read-only web app showing CPU, memory, disk, services and uptime for Windows servers, deployed through Jenkins.</dd>
+        <dt>Result</dt><dd>One page to see the estate's health, with no server logins.</dd>
+      </dl>
+      <div class="chips"><span class="chip">PowerShell</span><span class="chip">Jenkins</span><span class="chip">Web</span></div>
+    </div>
+    <div class="card proj">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 10l2 2 4-4"/></svg>
+      <h3>RDP session clean-up</h3>
+      <dl>
+        <dt>Problem</dt><dd>Stale disconnected sessions held licences, locked profiles and blocked reboots.</dd>
+        <dt>What I built</dt><dd>A pipeline that lists sessions across servers and logs off disconnected ones past an idle threshold, report-only by default.</dd>
+        <dt>Result</dt><dd>Repeatable clean-up with a CSV audit trail. <a href="{{ '/blog/find-and-log-off-disconnected-rdp-sessions-powershell/' | relative_url }}">Read the write-up</a>.</dd>
+      </dl>
+      <div class="chips"><span class="chip">PowerShell</span><span class="chip">Jenkins</span></div>
+    </div>
+    <div class="card proj">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h3>OpenSSH upgrade rollout</h3>
+      <dl>
+        <dt>Problem</dt><dd>Built-in Windows OpenSSH lagged behind and was hard to keep consistent.</dd>
+        <dt>What I built</dt><dd>A Jenkins job that swaps in portable OpenSSH-Win64 and copies a reference configuration to each server.</dd>
+        <dt>Result</dt><dd>Consistent, upgradeable SSH across servers from one job.</dd>
+      </dl>
+      <div class="chips"><span class="chip">PowerShell</span><span class="chip">Jenkins</span><span class="chip">OpenSSH</span></div>
+    </div>
+    <div class="card proj">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <h3>Self-service ops portal</h3>
+      <dl>
+        <dt>Problem</dt><dd>Ops jobs were scattered and needed someone who knew where each one lived.</dd>
+        <dt>What I built</dt><dd>A GitHub Pages front end for ops pipelines, moving jobs from Jenkins to GitHub Actions.</dd>
+        <dt>Result</dt><dd>One place for the team to find and trigger routine automation.</dd>
+      </dl>
+      <div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span></div>
+    </div>
+    <div class="card proj">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.5"/><path d="M12 12v9M9 18l3 3 3-3"/></svg>
+      <h3>Cloud pre-migration toolkit</h3>
+      <dl>
+        <dt>Problem</dt><dd>Moving servers from VMware to cloud needed a full record of each server first.</dd>
+        <dt>What I built</dt><dd>Ansible playbooks, run from Jenkins, that export roles and features, IIS sites, installed software, scheduled tasks and services.</dd>
+        <dt>Result</dt><dd>A consistent pre-migration snapshot for every server, without manual checklists.</dd>
+      </dl>
+      <div class="chips"><span class="chip">Ansible</span><span class="chip">Jenkins</span><span class="chip">VMware</span></div>
+    </div>
   </div>
 </main>
