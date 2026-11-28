@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 {% include nav.html %}
@@ -46,6 +46,6 @@
     <span class="mono"><a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre" rel="me">LinkedIn</a> · <a href="https://github.com/GopinathKarthikeyan-I" rel="me">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/uses/' | relative_url }}">Uses</a></span>
   </div>
 </footer>
-<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
