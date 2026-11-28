@@ -1,20 +1,60 @@
 ---
 layout: default
 ---
-<header class="page-head">
+{% assign share_url = page.url | absolute_url %}
+<header class="pagehead">
   <div class="wrap narrow">
-    <p class="kicker">Blog · {{ page.date | date: "%d %b %Y" }}{% if page.read_time %} · {{ page.read_time }} min read{% endif %}</p>
+    <p class="eyebrow"><a href="{{ '/blog/' | relative_url }}" style="color:inherit;text-decoration:none">Blog</a> · {{ page.date | date: "%d %b %Y" }}{% if page.read_time %} · {{ page.read_time }} min read{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-    {% if page.tags %}<div class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+    {% if page.tags.size > 0 %}<div class="chips" style="margin-top:16px">{% for t in page.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
   </div>
 </header>
-<main class="wrap narrow post">
-  <article>
+
+<div class="wrap post-layout">
+  <article class="post-body">
     {{ content }}
+
+    <div class="share">
+      <span class="meta">Share this post</span>
+      <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a class="btn" href="mailto:?subject={{ page.title | url_encode }}&body={{ share_url | url_encode }}">Email</a>
+    </div>
+
+    {% if page.previous or page.next %}
+    <nav class="prevnext" aria-label="More posts">
+      {% if page.previous %}<a class="card" href="{{ page.previous.url | relative_url }}"><span class="meta">← Previous</span><h3>{{ page.previous.title }}</h3></a>{% endif %}
+      {% if page.next %}<a class="card" href="{{ page.next.url | relative_url }}"><span class="meta">Next →</span><h3>{{ page.next.title }}</h3></a>{% endif %}
+    </nav>
+    {% endif %}
+
+    {% assign related = "" | split: "" %}
+    {% for p in site.posts %}
+      {% if p.url != page.url %}
+        {% assign shared = false %}
+        {% for t in p.tags %}{% if page.tags contains t %}{% assign shared = true %}{% endif %}{% endfor %}
+        {% if shared %}{% assign related = related | push: p %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if related.size > 0 %}
+    <section style="margin-top:32px">
+      <h2 style="margin:0 0 14px;font-size:22px">Related posts</h2>
+      <div class="grid">
+        {% for p in related limit:3 %}
+        <a class="card" href="{{ p.url | relative_url }}"><span class="meta">{{ p.date | date: "%d %b %Y" }}</span><h3>{{ p.title }}</h3></a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <aside class="author">
+      <strong>Gopinath Karthikeyan</strong> is a Windows Site Reliability Engineer at TCS, Bengaluru, with 12 years in enterprise Windows Server infrastructure.
+      Have a question or a topic idea? <a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre">Message me on LinkedIn</a>.
+    </aside>
   </article>
-  <aside class="author">
-    <strong>Gopinath Karthikeyan</strong> is a Windows Site Reliability Engineer at TCS, Bengaluru, with 12 years in enterprise Windows Server infrastructure.
-    <a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre">Connect on LinkedIn</a> · <a href="{{ '/blog/' | relative_url }}">More posts</a>
+
+  <aside class="toc" id="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol id="toc-list"></ol>
   </aside>
-</main>
+</div>
