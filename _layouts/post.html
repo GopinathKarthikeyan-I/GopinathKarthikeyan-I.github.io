@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<header class="page-head">
+  <div class="wrap narrow">
+    <p class="kicker">Blog · {{ page.date | date: "%d %b %Y" }}{% if page.read_time %} · {{ page.read_time }} min read{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    {% if page.tags %}<div class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+  </div>
+</header>
+<main class="wrap narrow post">
+  <article>
+    {{ content }}
+  </article>
+  <aside class="author">
+    <strong>Gopinath Karthikeyan</strong> is a Windows Site Reliability Engineer at TCS, Bengaluru, with 12 years in enterprise Windows Server infrastructure.
+    <a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre">Connect on LinkedIn</a> · <a href="{{ '/blog/' | relative_url }}">More posts</a>
+  </aside>
+</main>
