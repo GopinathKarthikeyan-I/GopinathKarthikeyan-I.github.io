@@ -21,13 +21,14 @@
   "alternateName": ["Gopinath K", "Gopinath"],
   "jobTitle": "Windows Site Reliability Engineer",
   "url": "https://gopinathkarthikeyan-i.github.io/",
-  "image": "https://gopinathkarthikeyan-i.github.io/assets/img/og-image.png",
+  "image": {"@type": "ImageObject", "url": "https://gopinathkarthikeyan-i.github.io/assets/img/gopinath-karthikeyan.jpg", "caption": "Gopinath Karthikeyan"},
   "email": "mailto:kgopinathmechanical@gmail.com",
   "worksFor": {"@type": "Organization", "name": "Tata Consultancy Services"},
   "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Anna University"},
   "knowsAbout": ["Windows Server", "Site Reliability Engineering", "PowerShell", "Python", "Jenkins", "Ansible", "GitHub Actions", "VMware", "Active Directory", "Dynatrace", "Splunk"],
-  "sameAs": ["https://www.linkedin.com/in/gopinath-karthikeyan-sre", "https://github.com/GopinathKarthikeyan-I"]
+  "sameAs": ["https://www.linkedin.com/in/gopinath-karthikeyan-sre", "https://github.com/GopinathKarthikeyan-I", "https://www.facebook.com/GopinathKarthikeyann", "https://www.instagram.com/karthikeyangopinath", "https://www.youtube.com/@winopsacademy", "https://winopsacademy.com/"],
+  "affiliation": {"@type": "EducationalOrganization", "name": "WinOps Academy", "url": "https://winopsacademy.com/", "founder": {"@type": "Person", "name": "Gopinath Karthikeyan"}}
 }
 </script>
 {% endif %}
@@ -44,7 +45,7 @@
 <footer class="footer">
   <div class="wrap">
     <span>© {{ 'now' | date: '%Y' }} Gopinath Karthikeyan · Bengaluru, India</span>
-    <span class="mono"><a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre" rel="me">LinkedIn</a> · <a href="https://github.com/GopinathKarthikeyan-I" rel="me">GitHub</a> · <a href="{{ '/uses/' | relative_url }}">Uses</a></span>
+    <span class="mono"><a href="https://www.linkedin.com/in/gopinath-karthikeyan-sre" rel="me">LinkedIn</a> · <a href="https://github.com/GopinathKarthikeyan-I" rel="me">GitHub</a> · <a href="https://www.youtube.com/@winopsacademy" rel="me">YouTube</a> · <a href="https://www.instagram.com/karthikeyangopinath" rel="me">Instagram</a> · <a href="https://www.facebook.com/GopinathKarthikeyann" rel="me">Facebook</a> · <a href="https://www.youtube.com/@winopsacademy" rel="me">YouTube</a> · <a href="https://www.instagram.com/karthikeyangopinath" rel="me">Instagram</a> · <a href="https://www.facebook.com/GopinathKarthikeyann" rel="me">Facebook</a> · <a href="{{ '/uses/' | relative_url }}">Uses</a></span>
   </div>
 </footer>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
