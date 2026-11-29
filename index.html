@@ -6,9 +6,9 @@ layout: default
     <div class="hero-text">
       <p class="eyebrow" style="text-transform:none;letter-spacing:1px">// windows site reliability engineer</p>
       <h1>Automating Windows Server operations, one pipeline at a time.</h1>
-      <p class="lead">I'm Gopinath Karthikeyan, a Windows SRE at TCS in Bengaluru. 12 years running enterprise Windows estates; now I write about PowerShell, Jenkins, Ansible and GitHub Actions.</p>
+      <p class="lead">I'm Gopinath Karthikeyan, a Windows SRE at TCS in Bengaluru. 12 years running enterprise Windows estates; now I write free guides on PowerShell, Jenkins, Ansible and GitHub Actions at WinOps Academy.</p>
       <div class="btns" style="margin-top:8px">
-        <a class="btn primary" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+        <a class="btn primary" href="https://winopsacademy.com/learn/">Read my guides</a>
         <a class="btn" href="https://www.linkedin.com/in/gopinath-karthikeyan-sre" rel="me">Connect on LinkedIn</a>
         <a class="btn" href="{{ '/Gopinath_Karthikeyan_Resume.pdf' | relative_url }}">Resume (PDF)</a>
       </div>
@@ -54,25 +54,20 @@ layout: default
 
 <section class="wrap section">
   <div class="section-head">
-    <h2>Latest from the blog</h2>
-    <a href="{{ '/blog/' | relative_url }}" style="font-weight:600">All posts →</a>
+    <h2>Guides at WinOps Academy</h2>
+    <a href="https://winopsacademy.com/learn/" style="font-weight:600">All guides →</a>
   </div>
   <div class="grid">
-    {% for post in site.posts limit:3 %}
-    <a class="card{% if forloop.first %} featured{% endif %}" href="{{ post.url | relative_url }}">
-      <div class="chips" style="align-items:center">{% if forloop.first %}<span class="badge">LATEST</span>{% endif %}<span class="meta">{{ post.date | date: "%d %b %Y" }}{% if post.read_time %} · {{ post.read_time }} min read{% endif %}</span></div>
-      <h3>{{ post.title }}</h3>
-      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 170 }}</p>
-      {% if post.tags.size > 0 %}<div class="chips" style="margin-top:4px">{% for t in post.tags limit:3 %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+    <a class="card featured" href="https://winopsacademy.com/learn/log-off-disconnected-rdp-sessions-powershell/">
+      <div class="chips" style="align-items:center"><span class="badge">GUIDE</span><span class="meta">Windows Server · 7 min read</span></div>
+      <h3>Log Off Disconnected RDP Sessions on Windows Servers with PowerShell</h3>
+      <p>Find disconnected Remote Desktop sessions across many servers, report first, then log off stale ones safely – and run it from Jenkins.</p>
     </a>
-    {% endfor %}
-    {% if site.posts.size < 3 %}
-    <div class="card dashed">
-      <span class="meta" style="color:var(--goldtext)">COMING SOON</span>
-      <h3>Rolling out a portable OpenSSH upgrade to Windows servers with Jenkins</h3>
-      <p>Replacing built-in OpenSSH safely, with a reference config.</p>
-    </div>
-    {% endif %}
+    <a class="card" href="https://winopsacademy.com/learn/">
+      <span class="meta" style="color:var(--goldtext)">LEARNING PATH</span>
+      <h3>Git → Jenkins → Ansible: automate Windows servers</h3>
+      <p>A beginner-friendly, step-by-step series. New parts are added regularly.</p>
+    </a>
   </div>
 </section>
 
